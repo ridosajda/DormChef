@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil - DormChef</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Icon (Bootstrap Icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="profil">
+
+  <header id="navbar" class="navbar"></header>
+
+  <main class="isi">
+
+    <!-- Kartu profil + statistik (diisi script.js dari akun yang login) -->
+    <section class="profil" id="profil"></section>
+
+    <!-- Makanan buatan saya + form tambah makanan -->
+    <section class="makanan-saya">
+      <div class="bar-saya">
+        <h2 class="sub-judul-profil">Makanan Saya</h2>
+        <button type="button" class="btn btn-utama btn-kecil" id="btn-tambah"><i class="bi bi-plus-lg"></i> Tambah Makanan</button>
+      </div>
+
+      <form class="form-resep" id="form-resep" hidden>
+        <h2>Tambah Makanan Baru</h2>
+
+        <!-- Data umum -->
+        <div class="field penuh">
+          <label for="f-nama">Nama makanan *</label>
+          <input type="text" id="f-nama" name="nama" class="input" required placeholder="Contoh: Nasi Goreng Kos">
+        </div>
+
+        <div class="field penuh">
+          <label for="f-deskripsi">Deskripsi singkat</label>
+          <input type="text" id="f-deskripsi" name="deskripsi" class="input" placeholder="Satu kalimat saja">
+        </div>
+
+        <div class="field">
+          <label for="f-alat">Dimasak dengan alat</label>
+          <select id="f-alat" name="alat" class="input"></select>
+        </div>
+
+        <div class="field">
+          <label for="f-gambar">Link gambar *</label>
+          <input type="url" id="f-gambar" name="gambar" class="input" required placeholder="https://contoh.com/foto.jpg">
+        </div>
+
+        <!-- Pilihan jenis: boleh salah satu atau dua-duanya -->
+        <div class="pilih-jenis">
+          <label class="opsi-jenis">
+            <input type="checkbox" id="cek-resep" checked>
+            <span>
+              <strong><i class="bi bi-journal-text"></i> Bagikan Resep</strong>
+              <small>Orang lain bisa memasak sendiri dengan resepmu</small>
+            </span>
+          </label>
+          <label class="opsi-jenis">
+            <input type="checkbox" id="cek-jual">
+            <span>
+              <strong><i class="bi bi-bag"></i> Jual Makanan</strong>
+              <small>Orang lain bisa membeli makananmu</small>
+            </span>
+          </label>
+        </div>
+        <p class="pesan-error" id="error-jenis" hidden>Pilih minimal satu: Bagikan Resep atau Jual Makanan.</p>
+
+        <!-- Bagian 1: detail resep (muncul kalau Bagikan Resep dipilih) -->
+        <div class="bagian-form" id="bagian-resep">
+          <h3><i class="bi bi-journal-text"></i> Detail Resep</h3>
+
+          <div class="field">
+            <label for="f-waktu">Waktu memasak (menit) *</label>
+            <input type="number" id="f-waktu" name="waktu" class="input" min="1" data-wajib placeholder="15">
+          </div>
+
+          <div class="field">
+            <label for="f-biaya">Estimasi biaya bahan per porsi (Rp) *</label>
+            <input type="number" id="f-biaya" name="biaya" class="input" min="0" data-wajib placeholder="7000">
+          </div>
+
+          <div class="field">
+            <label for="f-bahan">Bahan *</label>
+            <textarea id="f-bahan" name="bahan" class="input" data-wajib placeholder="Satu bahan per baris"></textarea>
+            <small>Tekan Enter untuk bahan berikutnya.</small>
+          </div>
+
+          <div class="field">
+            <label for="f-langkah">Langkah *</label>
+            <textarea id="f-langkah" name="langkah" class="input" data-wajib placeholder="Satu langkah per baris"></textarea>
+            <small>Tekan Enter untuk langkah berikutnya.</small>
+          </div>
+        </div>
+
+        <!-- Bagian 2: detail penjualan (muncul kalau Jual Makanan dipilih) -->
+        <div class="bagian-form" id="bagian-jual" hidden>
+          <h3><i class="bi bi-bag"></i> Detail Penjualan</h3>
+
+          <div class="field">
+            <label for="f-harga">Harga jual per porsi (Rp) *</label>
+            <input type="number" id="f-harga" name="harga" class="input" min="0" data-wajib placeholder="12000">
+          </div>
+
+          <div class="field">
+            <label for="f-stok">Jumlah porsi yang dijual (stok) *</label>
+            <input type="number" id="f-stok" name="stok" class="input" min="1" data-wajib placeholder="10">
+          </div>
+
+          <div class="field">
+            <label for="f-kkal">Kalori per porsi (kkal) *</label>
+            <input type="number" id="f-kkal" name="kkal" class="input" min="0" data-wajib placeholder="350">
+          </div>
+
+          <div class="field">
+            <label for="f-protein">Protein (gram) *</label>
+            <input type="number" id="f-protein" name="protein" class="input" min="0" data-wajib placeholder="15">
+          </div>
+
+          <div class="field">
+            <label for="f-karbo">Karbohidrat (gram)</label>
+            <input type="number" id="f-karbo" name="karbo" class="input" min="0" placeholder="45">
+          </div>
+
+          <div class="field">
+            <label for="f-lemak">Lemak (gram)</label>
+            <input type="number" id="f-lemak" name="lemak" class="input" min="0" placeholder="10">
+          </div>
+
+          <div class="field penuh">
+            <label for="f-lokasi">Lokasi pengambilan *</label>
+            <input type="text" id="f-lokasi" name="lokasi" class="input" data-wajib placeholder="Contoh: Kos Melati, Jl. Margonda Raya No. 12">
+          </div>
+
+          <div class="field">
+            <label for="f-jam">Jam pengambilan *</label>
+            <input type="text" id="f-jam" name="jam" class="input" data-wajib placeholder="Contoh: 16.00 - 20.00">
+          </div>
+
+          <div class="field">
+            <label for="f-serah">Cara serah terima</label>
+            <select id="f-serah" name="serah" class="input">
+              <option value="ambil">Ambil di tempat saja</option>
+              <option value="antar">Diantar saja</option>
+              <option value="keduanya">Ambil di tempat atau diantar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-tahan">Layak konsumsi (jam)</label>
+            <input type="number" id="f-tahan" name="tahan" class="input" min="1" placeholder="6">
+          </div>
+
+          <div class="field">
+            <label for="f-catatan">Catatan / alergen</label>
+            <input type="text" id="f-catatan" name="catatan" class="input" placeholder="Contoh: mengandung telur">
+          </div>
+        </div>
+
+        <div class="aksi-form">
+          <button type="button" class="btn btn-garis btn-kecil" id="btn-batal">Batal</button>
+          <button type="submit" class="btn btn-utama btn-kecil">Simpan Makanan</button>
+        </div>
+      </form>
+
+      <div class="grid" id="grid-saya"></div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

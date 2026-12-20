@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DormChef - Masak Hemat di Kamar Kos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Icon (Bootstrap Icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="index">
+
+  <!-- Navbar (diisi script.js, menu tengah kosong di landing page) -->
+  <header id="navbar" class="navbar"></header>
+
+  <main>
+    <!-- 1. Hero (diisi script.js) -->
+    <section class="hero">
+      <div class="hero-track" id="hero-track"></div>
+      <div class="hero-dots" id="hero-dots"></div>
+    </section>
+
+    <!-- 2. Fitur -->
+    <section class="fitur container">
+      <p class="judul-kecil">FITUR UNGGULAN</p>
+      <h2 class="judul-tengah">Didesain Nyata untuk Keterbatasan Kamar Kos</h2>
+
+      <div class="grid">
+        <div class="kartu-fitur">
+          <div class="ikon"><i class="bi bi-tools"></i></div>
+          <h3>Peralatan Minim</h3>
+          <p>Cukup rice cooker, panci listrik, atau air fryer. Masak nikmat tanpa kompor rumit ataupun oven.</p>
+          <small><i class="bi bi-check-circle"></i> Nol ribet cuci piring</small>
+        </div>
+
+        <div class="kartu-fitur">
+          <div class="ikon"><i class="bi bi-wallet2"></i></div>
+          <h3>Budget Terkendali</h3>
+          <p>Estimasi harga bahan pasar dan warung terdekat selalu terkontrol di bawah Rp 15.000 per porsi.</p>
+          <small><i class="bi bi-graph-down-arrow"></i> Hemat hingga 50%</small>
+        </div>
+
+        <div class="kartu-fitur">
+          <div class="ikon"><i class="bi bi-robot"></i></div>
+          <h3>Chef Bot AI</h3>
+          <p>Tanya substitusi bahan sisa kulkas dan selamatkan masakan darurat dalam hitungan detik.</p>
+          <small><i class="bi bi-lightning-charge"></i> Respon instan 24/7</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Rekomendasi (diisi script.js, 3 makanan acak) -->
+    <section class="resep container">
+      <div class="resep-header">
+        <div>
+          <p class="judul-kecil kiri">INSPIRASI MASAK</p>
+          <h2>Menu Favorit Pejuang Kos</h2>
+        </div>
+        <a href="katalog.html" class="link-semua">Lihat Semua Menu <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="grid" id="rekomendasi"></div>
+    </section>
+
+    <!-- 4. Banner CTA -->
+    <div class="container">
+      <section class="cta">
+        <div>
+          <h2>Punya Bahan Apa di Kos Hari Ini?</h2>
+          <p>Cukup ketik bahan sisa di kulkas, Chef Bot langsung carikan ide resep lezat 5 menit.</p>
+        </div>
+        <a href="chatbot.html" class="btn btn-putih"><i class="bi bi-robot"></i> Tanya Chef Bot AI</a>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
